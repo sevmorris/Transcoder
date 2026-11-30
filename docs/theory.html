@@ -737,7 +737,7 @@
     <table class="settings-table">
       <thead><tr><th>Component</th><th>Version</th><th>Licence</th><th>Used for</th></tr></thead>
       <tbody>
-        <tr><td>FFmpeg</td><td>9.0.2</td><td>LGPL 2.1 or later</td><td>Decoding everything; AAC, ALAC, FLAC, PCM encoders; every muxer</td></tr>
+        <tr><td>FFmpeg</td><td>9.0.3</td><td>LGPL 2.1 or later</td><td>Decoding everything; AAC, ALAC, FLAC, PCM encoders; every muxer</td></tr>
         <tr><td>LAME</td><td>4.0</td><td>LGPL</td><td>MP3 encoding (<code>libmp3lame</code>)</td></tr>
         <tr><td>libopus</td><td>1.6.1</td><td>BSD 3-clause</td><td>Opus encoding</td></tr>
       </tbody>
@@ -749,7 +749,7 @@
     <p>The build is reproducible — <code>ZERO_AR_DATE=1</code>, a fixed build path, <code>-ffp-contract=off</code> — so two runs produce identical binaries, and anyone can rebuild and compare checksums.</p>
 
     <h3>How It Gets Into the App</h3>
-    <p>The binaries are not committed. They are published as a pre-release on the repository, <code>ffmpeg-deps-9.0.2-audio-opus-arm64-r5</code>, and <code>Vendor/ffmpeg-manifest.env</code> pins that release and the SHA-256 of each binary. <code>scripts/fetch-ffmpeg.sh</code> downloads and verifies them; Xcode runs it as a build phase, and <code>release.sh</code> and CI run it before building as well. Deps releases stay pre-releases so the app's own release remains <code>/releases/latest</code>, and superseded ones are never deleted, since older commits verify against them.</p>
+    <p>The binaries are not committed. They are published as a pre-release on the repository, <code>ffmpeg-deps-9.0.3-audio-opus-arm64-r5</code>, and <code>Vendor/ffmpeg-manifest.env</code> pins that release and the SHA-256 of each binary. <code>scripts/fetch-ffmpeg.sh</code> downloads and verifies them; Xcode runs it as a build phase, and <code>release.sh</code> and CI run it before building as well. Deps releases stay pre-releases so the app's own release remains <code>/releases/latest</code>, and superseded ones are never deleted, since older commits verify against them.</p>
 
     <h3>LGPL Obligations</h3>
     <p>FFmpeg runs as a separate executable that Transcoder launches; nothing from it is linked into the app. The corresponding source is the upstream archives named, with their URLs, in the manifest, plus the build script that turns them into the shipped binaries. Anyone may rebuild them, modify them, and replace the copies inside the app bundle.</p>

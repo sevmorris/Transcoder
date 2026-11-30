@@ -4,6 +4,9 @@ All notable changes to Transcoder are documented here. Version numbers match Git
 
 ## [Unreleased]
 
+**Changed**
+- **FFmpeg 9.0.3.** The bundled FFmpeg moves up from 9.0.2 to the newest bug-fix release on its branch. Converted files sound the same in every format: they decode bit-identically to 9.0.2's, and differ only in the FFmpeg version written into them.
+
 ## [0.2.0] — 2026-11-19
 
 Transcoder now looks like its sibling apps, and a few rough edges from an audit are gone.
