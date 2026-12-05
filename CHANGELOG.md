@@ -4,6 +4,9 @@ All notable changes to Transcoder are documented here. Version numbers match Git
 
 ## [Unreleased]
 
+**Developer**
+- **The self-updater's disk image tests skip when hdiutil cannot mount the image**, as they already did when it could not build one. On macOS 27, hdiutil sometimes stalls while it mounts an image (once for ten minutes on a local run). On GitHub's macOS 27 runner, a mount that stalled reached its two-minute deadline and failed `testACopyPastItsDeadlineFailsStagingAndCleansUp` in DoublEnder and WaxOnWaxOff, because the mount's timeout looked like the copy's timeout that the test expects.
+
 ## [0.2.1] — 2026-11-30
 
 Transcoder now bundles FFmpeg 9.0.3, and updating works while a sheet is open.
