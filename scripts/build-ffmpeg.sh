@@ -3,11 +3,11 @@
 #
 # Transcoder only ever encodes audio (libmp3lame, aac, alac, flac, pcm_*,
 # libopus) and decodes video containers to reach the audio, so no video
-# encoder or GPL library is needed. Adapted from FilmStrip's recipe r5, plus
+# encoder or GPL library is needed. Adapted from FilmStrip's recipe r6, plus
 # libopus: FFmpeg's own Opus encoder is still experimental and weaker at low
 # bitrates.
 #
-# Produces LGPL-2.1-or-later binaries: FFmpeg 9.0.3 with libmp3lame (LAME 4.0,
+# Produces LGPL-2.1-or-later binaries: FFmpeg 9.0.3 with libmp3lame (LAME 4.1,
 # LGPL) and libopus (1.6.1, BSD-3-Clause), NO --enable-gpl / --enable-nonfree,
 # no video/image external libraries. This is
 # the Corresponding Source recipe — provenance is ours, not a third-party build.
@@ -47,9 +47,9 @@ OUT_DIR="${1:-$PROJECT_DIR/build/ffmpeg-audio}"
 FFMPEG_VERSION="9.0.3"
 FFMPEG_URL="https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz"
 FFMPEG_SHA="ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da"
-LAME_VERSION="4.0"
+LAME_VERSION="4.1"
 LAME_URL="https://downloads.sourceforge.net/project/lame/lame/${LAME_VERSION}/lame-${LAME_VERSION}.tar.gz"
-LAME_SHA="3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb"
+LAME_SHA="9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11"
 OPUS_VERSION="1.6.1"
 OPUS_URL="https://downloads.xiph.org/releases/opus/opus-${OPUS_VERSION}.tar.gz"
 # From xiph.org's SHA256SUMS.txt (checked against the osuosl mirror too).
