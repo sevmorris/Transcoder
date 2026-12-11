@@ -4,6 +4,9 @@ All notable changes to Transcoder are documented here. Version numbers match Git
 
 ## [Unreleased]
 
+**Changed**
+- **LAME 4.1.** MP3 conversions use LAME 4.1, up from 4.0. At a constant bitrate it no longer strengthens its noise shaping, so an MP3 can differ slightly from one 0.2.1 made: over five test files at the default settings, loudness is the same and true peak moves by 0.1 dB at most. Every other format comes out as before: AAC, Apple Lossless, FLAC, WAV and AIFF files are byte-identical, and Opus files decode identically. The build is otherwise the same FFmpeg 9.0.3, now recipe revision r6 (`ffmpeg-deps-9.0.3-audio-opus-arm64-r6`).
+
 **Developer**
 - **The self-updater's disk image tests skip when hdiutil cannot mount the image**, as they already did when it could not build one. On macOS 27, hdiutil sometimes stalls while it mounts an image (once for ten minutes on a local run). On GitHub's macOS 27 runner, a mount that stalled reached its two-minute deadline and failed `testACopyPastItsDeadlineFailsStagingAndCleansUp` in DoublEnder and WaxOnWaxOff, because the mount's timeout looked like the copy's timeout that the test expects.
 
