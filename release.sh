@@ -196,6 +196,11 @@ ok "Releasing from main"
 # published either. A stop here is an ordinary `fail`. This script's EXIT trap
 # puts no edit back, so each check runs before its step's first edit, never
 # between the edits and the commit.
+#
+# Each commit also names its files (`git commit -m … -- <paths>`) and stages
+# nothing first. A bare `git commit` takes the whole index, so a change someone
+# else had staged in the meantime would have gone out inside a release commit
+# and on to main. Named paths leave it staged, and still theirs.
 RELEASE_START=$(git rev-parse HEAD)
 RELEASE_HEAD=$RELEASE_START   # the last commit this script made, until then the start
 RELEASE_COMMITS=0             # how many commits this script has made
@@ -444,9 +449,9 @@ if grep -E "Transcoder-v[0-9]+\.[0-9]+\.[0-9]+\.dmg" "$DOCS" "$DOCS_THEORY" "$MA
     fail "Stale version references remain after rewrite — check sed patterns"
 fi
 
-if [[ -n "$(git status --porcelain)" ]]; then
-    git add "$PROJECT/project.pbxproj" "$DOCS" "$DOCS_THEORY" "$MANUAL_IDX" README.md
-    git commit -m "Bump version to $VERSION"
+BUMP_FILES=("$PROJECT/project.pbxproj" "$DOCS" "$DOCS_THEORY" "$MANUAL_IDX" README.md)
+if [[ -n "$(git status --porcelain -- "${BUMP_FILES[@]}")" ]]; then
+    git commit -m "Bump version to $VERSION" -- "${BUMP_FILES[@]}"
     record_release_commit
     ok "Committed version bump"
 else
