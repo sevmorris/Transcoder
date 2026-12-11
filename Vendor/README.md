@@ -2,7 +2,7 @@
 
 ## FFmpeg / ffprobe (bundled binaries)
 
-Transcoder bundles a **static, audio-only, LGPL FFmpeg 9.0.3** with LAME 4.0, for macOS **arm64**. The binaries are not in git:
+Transcoder bundles a **static, audio-only, LGPL FFmpeg 9.0.3** with LAME 4.1, for macOS **arm64**. The binaries are not in git:
 
 | Artifact | Location |
 |----------|----------|
@@ -11,7 +11,7 @@ Transcoder bundles a **static, audio-only, LGPL FFmpeg 9.0.3** with LAME 4.0, fo
 | Build recipe (Corresponding Source) | `scripts/build-ffmpeg.sh` |
 | Upstream source | URLs in the manifest |
 
-It adds libopus 1.6.1 (BSD-3-Clause) to FilmStrip's recipe r5, and is reproducible: two runs give byte-identical binaries, so the checksums in the manifest can be checked by rebuilding.
+It adds libopus 1.6.1 (BSD-3-Clause) to FilmStrip's recipe r6, and is reproducible: two runs give byte-identical binaries, so the checksums in the manifest can be checked by rebuilding.
 
 Xcode runs `scripts/fetch-ffmpeg.sh` as a build phase. `Transcoder/` is a synchronized group, so the project also lists `ffmpeg` and `ffprobe` explicitly in Copy Bundle Resources (the "Vendored Binaries" group) and takes them out of the synced folder with an exception set; that way a fresh clone's first build ships them too. Running `./scripts/fetch-ffmpeg.sh` before `xcodebuild` is still the second guard.
 
