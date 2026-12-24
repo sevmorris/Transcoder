@@ -5,23 +5,15 @@ name: CI
 # itself; no separate pipeline smoke step is needed.
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-
-# repo-standards' ci-cancel: a new push to a pull request cancels the run before it.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
+  # By hand only, by the owner's decision on 2026-12-24, for every app but
+  # DoublEnder and WaxOn/WaxOff. GitHub runs five macOS jobs at a time for the
+  # whole account, and the queue had reached a whole night. release.sh runs
+  # the same suite on this Mac before it builds.
+  # Start it with `gh workflow run ci.yml` before a release that could behave
+  # differently on a macOS this Mac does not run.
+  workflow_dispatch:
 
 jobs:
-  lint-shell:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: shellcheck the bash scripts
-        run: shellcheck scripts/*.sh
-
   build-and-test:
     # The sibling matrix (repo-standards' ci-matrix): the oldest macOS GitHub
     # still tests, the current one, and Xcode 27, the toolchain releases use.

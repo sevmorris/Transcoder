@@ -1,0 +1,23 @@
+name: Lint
+
+# The shell scripts' checks, apart from ci.yml, whose Mac tests are started by
+# hand: these need no Mac and take seconds, so they still run on every push.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to a pull request cancels the run before it (repo-standards'
+# ci-cancel).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  lint-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: shellcheck the bash scripts
+        run: shellcheck scripts/*.sh
