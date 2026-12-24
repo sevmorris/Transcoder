@@ -4,6 +4,9 @@ All notable changes to Transcoder are documented here. Version numbers match Git
 
 ## [Unreleased]
 
+**Developer**
+- `release.sh` no longer waits for CI. It stops only when the commit's CI run has failed, or a job in an unfinished run has, and warns when CI has no result yet, or when GitHub had no runner for a job and marked the run as failed for it. It still runs the test suite itself before it builds.
+
 ## [0.2.3] — 2026-12-24
 
 Transcoder's errors say why a file failed, whatever its tags are written in.
