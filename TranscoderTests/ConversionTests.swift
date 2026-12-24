@@ -180,6 +180,17 @@ struct ConversionTests {
         }
     }
 
+    /// FFmpeg repeats a source's tags in its log byte for byte. One byte that
+    /// isn't UTF-8, such as a Latin-1 é, used to empty the whole text.
+    @Test("Output with a byte that is not UTF-8 keeps the rest of its text")
+    func nonUTF8Output() async throws {
+        let (status, text) = try await FFmpegProcess.launch(
+            exe: "/usr/bin/printf", args: ["title: Caf\\351\\nreason: kept\\n"],
+            capture: .stdout, timeoutSeconds: 10)
+        #expect(status == 0)
+        #expect(text == "title: Caf\u{FFFD}\nreason: kept\n")
+    }
+
     @Test("An output folder that is gone fails with a message that names it, before FFmpeg runs")
     func missingOutputFolder() async throws {
         let folder = try scratchFolder()
