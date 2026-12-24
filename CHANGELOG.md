@@ -4,6 +4,10 @@ All notable changes to Transcoder are documented here. Version numbers match Git
 
 ## [Unreleased]
 
+**Fixed**
+- **An error keeps FFmpeg's reason when the file's tags are not UTF-8**, such as an accented title written in Latin-1 by older software. One such byte in FFmpeg's log discarded the whole log. `FFmpegProcess.swift` is shared with WaxOn/WaxOff and ClipHack, where the same bug failed the file.
+- **An app kept on another drive can update itself.** The updater read its free space as 0 there and said there wasn't enough disk space to install the new version. It goes by the plain free-space figure when macOS gives 0 for the other one.
+
 ## [0.2.2] — 2026-12-10
 
 MP3 conversions use LAME 4.1.
